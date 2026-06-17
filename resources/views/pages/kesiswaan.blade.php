@@ -14,7 +14,7 @@
     </div>
 </section>
 
-{{-- 2. Intra & Ekstrakurikuler (Grid dengan Foto) --}}
+{{-- 2. Intra & Ekstrakurikuler (Flexbox dengan Auto-Center untuk sisa item) --}}
 <section class="py-14 md:py-24 bg-white">
     <div class="container mx-auto px-4 md:px-6">
         <div class="text-center max-w-2xl mx-auto mb-16">
@@ -23,7 +23,8 @@
             <p class="mt-4 text-gray-600">Salurkan minat dan kembangkan potensi terbaikmu di luar jam pelajaran akademik.</p>
         </div>
         
-        <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {{-- DI SINI PERUBAHANNYA: Menggunakan flex flex-wrap justify-center --}}
+        <div class="flex flex-wrap justify-center gap-6">
             @php
                 $ekskulList = [
                     ['nama' => 'Basket', 'img' => 'basket.png'],
@@ -34,11 +35,13 @@
                     ['nama' => 'Bulu Tangkis', 'img' => 'badminton.png'],
                     ['nama' => 'Futsal', 'img' => 'futsal.png'],
                     ['nama' => 'OSIS', 'img' => null],
+                    ['nama' => 'PMR', 'img' => null],
                 ];
             @endphp
 
             @foreach ($ekskulList as $ekskul)
-                <div class="group cursor-pointer rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 bg-gray-50 relative">
+                {{-- DI SINI PERUBAHANNYA: Mengatur lebar card agar tetap responsif seperti grid --}}
+                <div class="group cursor-pointer rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 bg-gray-50 relative w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(25%-18px)]">
                     <div class="h-56 overflow-hidden bg-gray-200">
                         @if($ekskul['img'])
                             <img src="{{ asset('images/' . $ekskul['img']) }}" alt="{{ $ekskul['nama'] }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 group-hover:rotate-1 transition-transform duration-500">
@@ -69,9 +72,8 @@
             <p class="mt-4 text-gray-600">Kami bekerja sama dengan berbagai pihak untuk memastikan kualitas pendidikan dan penyaluran lulusan yang optimal.</p>
         </div>
         
-        <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             @php
-                // Data disesuaikan persis dengan foto brosur Kemitraan
                 $mitraList = [
                     'Koni',
                     'Solit 03',

@@ -2,6 +2,8 @@
 @section('title', 'Program Keahlian - SMKS Cipta Insani Mandiri')
 @section('description', 'Empat program keahlian unggulan SMKS CIM: DKV, TKJ, MPLB, dan Broadcasting yang dirancang sesuai standar industri.')
 
+@php $c = \App\Models\PageContent::getPage('program'); @endphp
+
 @section('content')
 {{-- 1. Hero Program Keahlian --}}
 <section class="relative bg-[#1e3a8a] text-white py-14 md:py-24 overflow-hidden">
@@ -22,32 +24,33 @@
             $programs = [
                 [
                     'kode' => 'DKV',
-                    'nama' => 'Desain Komunikasi Visual',
+                    'nama' => $c['dkv_nama'] ?? 'Desain Komunikasi Visual',
                     'img'  => 'dkv3.png',
-                    'desc' => 'Membentuk desainer grafis profesional yang menguasai prinsip desain, branding, ilustrasi, fotografi, hingga motion graphics dalam ekosistem digital.',
+                    'desc' => $c['dkv_desc'] ?? 'Membentuk desainer grafis profesional yang menguasai prinsip desain, branding, ilustrasi, fotografi, hingga motion graphics dalam ekosistem digital.',
                     'skills' => ['Adobe Photoshop & Illustrator', 'Branding & Identitas Visual', 'Ilustrasi & Fotografi Digital', 'Motion & Video Editing']
                 ],
                 [
                     'kode' => 'TKJ',
-                    'nama' => 'Teknik Komputer & Jaringan',
+                    'nama' => $c['tkj_nama'] ?? 'Teknik Komputer & Jaringan',
                     'img'  => 'tkj2.png',
-                    'desc' => 'Mempersiapkan teknisi jaringan dan administrator sistem yang handal dalam mengelola infrastruktur IT, server, dan keamanan data.',
+                    'desc' => $c['tkj_desc'] ?? 'Mempersiapkan teknisi jaringan dan administrator sistem yang handal dalam mengelola infrastruktur IT, server, dan keamanan data.',
                     'skills' => ['Instalasi Jaringan LAN/WAN', 'Administrasi Server Linux/Windows', 'Cyber Security & Mikrotik', 'Cloud Computing & Virtualisasi']
                 ],
                 [
                     'kode' => 'MPLB',
-                    'nama' => 'Manajemen Perkantoran & Layanan Bisnis',
+                    'nama' => $c['mplb_nama'] ?? 'Manajemen Perkantoran & Layanan Bisnis',
                     'img'  => 'mplb2.png',
-                    'desc' => 'Mencetak tenaga administrasi profesional yang menguasai tata kelola perkantoran modern, korespondensi digital, dan layanan bisnis prima.',
+                    'desc' => $c['mplb_desc'] ?? 'Mencetak tenaga administrasi profesional yang menguasai tata kelola perkantoran modern, korespondensi digital, dan layanan bisnis prima.',
                     'skills' => ['Administrasi & Kearsipan Digital', 'Korespondensi Bisnis', 'Public Relations & Service Excellence', 'Manajemen Event & Pertemuan']
                 ],
                 [
                     'kode' => 'BC',
-                    'nama' => 'Broadcasting & Film',
+                    'nama' => $c['bc_nama'] ?? 'Broadcasting',
                     'img'  => 'Broadcast2.png',
-                    'desc' => 'Mengasah kreativitas dalam produksi konten multimedia, teknik pengambilan gambar, editing profesional, hingga manajemen siaran digital.',
+                    'desc' => $c['bc_desc'] ?? 'Mengasah kreativitas dalam produksi konten multimedia, teknik pengambilan gambar, editing profesional, hingga manajemen siaran digital.',
                     'skills' => ['Produksi Konten TV & YouTube', 'Cinematography & Lighting', 'Pro-Editing Audio & Video', 'Scriptwriting & Presenter']
                 ],
+                
             ];
         @endphp
 

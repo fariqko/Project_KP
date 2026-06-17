@@ -2,6 +2,8 @@
 @section('title', 'Beranda')
 @section('description', 'SMKS Cipta Insani Mandiri (CIM School) — SMK Terakreditasi A di Beji, Depok. Program DKV, TKJ, MPLB, Broadcasting.')
 
+@php $c = \App\Models\PageContent::getPage('home'); @endphp
+
 @section('content')
 {{-- 1. Hero Section --}}
 <section class="relative overflow-hidden bg-[#1e3a8a] text-white pt-12 pb-20 md:pt-20 md:pb-32">
@@ -10,16 +12,16 @@
     <div class="container relative mx-auto px-4 md:px-6 grid gap-6 md:gap-10 md:grid-cols-2 items-center">
         <div class="z-10">
             <span class="inline-block rounded-full bg-[#f5c542] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#1e3a8a] shadow-sm">
-                Terakreditasi A
+                {{ $c['hero_badge'] ?? 'Terakreditasi A' }}
             </span>
             <h1 class="mt-4 md:mt-6 text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-                SMKS Cipta Insani Mandiri
+                {{ $c['hero_title'] ?? 'SMKS Cipta Insani Mandiri' }}
             </h1>
             <p class="mt-3 md:mt-4 text-lg md:text-2xl text-[#f5c542] font-bold tracking-wide">
-                Kreatif · Santun · Berkarakter
+                {{ $c['hero_tagline'] ?? 'Kreatif · Santun · Berkarakter' }}
             </p>
             <p class="mt-3 md:mt-5 text-sm md:text-lg opacity-90 max-w-xl leading-relaxed text-gray-200">
-                Sekolah Menengah Kejuruan unggulan di Beji, Depok yang membentuk generasi siap kerja dan berakhlak mulia melalui pendidikan Islami berwawasan kebangsaan.
+                {{ $c['hero_desc'] ?? 'Sekolah Menengah Kejuruan unggulan di Beji, Depok.' }}
             </p>
             <div class="mt-6 md:mt-10 flex flex-wrap gap-3 md:gap-4">
                 <a href="{{ route('ppdb') }}" class="bg-[#f5c542] hover:bg-[#eab308] text-[#1e3a8a] font-bold px-6 md:px-8 py-3 md:py-3.5 rounded-full shadow-lg transition transform hover:-translate-y-1 text-sm md:text-base">
@@ -174,10 +176,10 @@
         <div class="rounded-2xl md:rounded-3xl bg-[#1e3a8a] p-8 md:p-16 text-center shadow-2xl relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#f5c542] rounded-full opacity-20 blur-3xl"></div>
             
-            <h2 class="text-2xl md:text-4xl font-bold text-white relative z-10">Tunggu Apa Lagi? Ayo Menjadi Bagian Dari Kami!</h2>
-            <p class="mt-3 md:mt-4 text-gray-300 max-w-2xl mx-auto relative z-10 text-sm md:text-lg">Gelombang 1 Pendaftaran (08 Januari - 08 Maret 2026) telah dibuka. Daftar sekarang dan dapatkan beasiswa serta subsidi silang!</p>
+            <h2 class="text-2xl md:text-4xl font-bold text-white relative z-10">{{ $c['cta_title'] ?? 'Tunggu Apa Lagi? Ayo Menjadi Bagian Dari Kami!' }}</h2>
+            <p class="mt-3 md:mt-4 text-gray-300 max-w-2xl mx-auto relative z-10 text-sm md:text-lg">{{ $c['cta_desc'] ?? '' }}</p>
             <a href="{{ route('ppdb') }}" class="mt-6 md:mt-8 inline-block bg-[#f5c542] hover:bg-[#eab308] text-[#1e3a8a] font-extrabold px-8 md:px-10 py-3 md:py-4 rounded-full shadow-lg transition transform hover:scale-105 relative z-10 text-base md:text-lg">
-                Daftar SPMB Sekarang
+                {{ $c['cta_button'] ?? 'Daftar SPMB Sekarang' }}
             </a>
         </div>
     </div>

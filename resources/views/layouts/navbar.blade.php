@@ -5,7 +5,9 @@
         ['route' => 'program',   'label' => 'Program Keahlian'],
         ['route' => 'kesiswaan', 'label' => 'Kesiswaan'],
         ['route' => 'event',     'label' => 'Event'],
+        ['route' => 'galeri',    'label' => 'Galeri'],
         ['route' => 'kontak',    'label' => 'Kontak'],
+        ['route' => 'cek-status','label' => 'Cek Status'],
     ];
 @endphp
 <header x-data="{ open: false }" class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white md:bg-white/90 md:backdrop-blur-md shadow-sm">
@@ -67,10 +69,8 @@
             <a href="{{ route('ppdb') }}" class="mt-3 text-center bg-[#f5c542] text-[#1e3a8a] font-bold py-3 rounded-lg shadow-sm hover:bg-[#eab308] transition block">
                 Pendaftaran
             </a>
-            <a href="https://wa.me/6285777119248" target="_blank" class="mt-2 text-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg shadow-md transition flex items-center justify-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.946 1.196c-1.54.892-2.776 2.577-2.776 4.761 0 1.464.356 2.84 1.02 4.033l-1.052 3.851 3.947-1.053c1.095.628 2.475.974 3.9.974h.004c5.444 0 9.944-4.467 9.944-9.986 0-2.66-.992-5.159-2.795-7.055a9.832 9.832 0 00-7.278-2.721"/>
-                </svg>
+            <a href="https://wa.me/6287804571991" target="_blank" class="mt-2 text-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+                <img src="{{ asset('images/WhatsApp_icon.png') }}" alt="WhatsApp" class="h-5 w-5">
                 Info Lebih Lanjut
             </a>
         </nav>

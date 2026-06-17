@@ -105,25 +105,118 @@
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#f5c542] rounded-full opacity-10 blur-2xl"></div>
                 
                 <h3 class="text-xl font-bold mb-4 relative z-10 text-white">Daftar Sekarang</h3>
-                <p class="text-sm text-gray-300 leading-relaxed mb-8 relative z-10">Hubungi panitia PPDB melalui WhatsApp untuk mendapatkan link formulir online atau informasi biaya pendidikan.</p>
+                <p class="text-sm text-gray-300 leading-relaxed mb-8 relative z-10">Hubungi panitia PPDB melalui WhatsApp untuk informasi biaya pendidikan dan info lainnya.</p>
                 
-                <a href="https://wa.me/6285777119248" target="_blank" class="flex items-center justify-center gap-3 bg-[#f5c542] hover:bg-[#eab308] text-[#1e3a8a] font-black py-4 rounded-full shadow-lg transition transform hover:-translate-y-1 mb-4 relative z-10">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.946 1.196c-1.54.892-2.776 2.577-2.776 4.761 0 1.464.356 2.84 1.02 4.033l-1.052 3.851 3.947-1.053c1.095.628 2.475.974 3.9.974h.004c5.444 0 9.944-4.467 9.944-9.986 0-2.66-.992-5.159-2.795-7.055a9.832 9.832 0 00-7.278-2.721"/>
-                    </svg>
+                <a href="https://wa.me/6287804571991" target="_blank" class="flex items-center justify-center gap-3 bg-[#f5c542] hover:bg-[#eab308] text-[#1e3a8a] font-black py-4 rounded-full shadow-lg transition transform hover:-translate-y-1 mb-4 relative z-10">
+                    <img src="{{ asset('images/WhatsApp_icon.png') }}" alt="WhatsApp" class="w-5 h-5">
                     WhatsApp Panitia
                 </a>
-                <a href="https://wa.me/6285777119248" target="_blank" class="flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white font-bold py-4 rounded-full border border-white/30 transition transform hover:-translate-y-1 mb-8 relative z-10">
+                <a href="{{ asset('files/Formulirrr.docx') }}" download class="flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white font-bold py-4 rounded-full border border-white/30 transition transform hover:-translate-y-1 mb-4 relative z-10">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
                     </svg>
-                    Formulir Pendaftaran
+                    Unduh Formulir
                 </a>
+
+                {{-- Upload Formulir --}}
+                @if(session('success'))
+                    <div class="mb-4 p-3 bg-green-500/20 border border-green-400/50 rounded-xl text-green-200 text-sm relative z-10">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                @if($errors->any())
+                    <div class="mb-4 p-3 bg-red-500/20 border border-red-400/50 rounded-xl text-red-200 text-sm relative z-10">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
+                <form action="{{ route('formulir.upload') }}" method="POST" enctype="multipart/form-data" class="relative z-10 mb-8">
+                    @csrf
+                    <p class="text-xs text-gray-300 mb-3">Sudah isi formulir? Upload di sini:</p>
+
+                    {{-- Data Siswa --}}
+                    <p class="text-xs text-[#f5c542] font-bold mb-2 uppercase tracking-wider">Data Siswa</p>
+                    <input type="text" name="nama_lengkap" placeholder="Nama lengkap *" required
+                        class="w-full mb-2 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <select name="jenis_kelamin" required class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-[#f5c542]">
+                            <option value="" disabled selected class="text-gray-800">Jenis Kelamin *</option>
+                            <option value="Laki-laki" class="text-gray-800">Laki-laki</option>
+                            <option value="Perempuan" class="text-gray-800">Perempuan</option>
+                        </select>
+                        <select name="agama" required class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-[#f5c542]">
+                            <option value="" disabled selected class="text-gray-800">Agama *</option>
+                            @foreach(['Islam','Katolik','Protestan','Hindu','Budha'] as $ag)
+                            <option value="{{ $ag }}" class="text-gray-800">{{ $ag }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <input type="text" name="tempat_lahir" placeholder="Tempat lahir *" required
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                        <input type="date" name="tanggal_lahir" required
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-[#f5c542]">
+                    </div>
+                    <input type="text" name="hp" placeholder="No. HP / WhatsApp *" required
+                        class="w-full mb-2 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+
+                    {{-- Alamat --}}
+                    <p class="text-xs text-[#f5c542] font-bold mb-2 mt-3 uppercase tracking-wider">Alamat</p>
+                    <textarea name="alamat" placeholder="Alamat lengkap *" required rows="2"
+                        class="w-full mb-2 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542] resize-none"></textarea>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <input type="text" name="kelurahan" placeholder="Kelurahan"
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                        <input type="text" name="kecamatan" placeholder="Kecamatan"
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <input type="text" name="kota" placeholder="Kota"
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                        <input type="text" name="provinsi" placeholder="Provinsi"
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                    </div>
+
+                    {{-- Pendidikan --}}
+                    <p class="text-xs text-[#f5c542] font-bold mb-2 mt-3 uppercase tracking-wider">Pendidikan</p>
+                    <input type="text" name="asal_sekolah" placeholder="Asal sekolah *" required
+                        class="w-full mb-2 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                    <select name="program_keahlian" required
+                        class="w-full mb-2 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-[#f5c542]">
+                        <option value="" disabled selected class="text-gray-800">Pilih Program Keahlian *</option>
+                        @foreach(['DKV','TKJ','MPLB','Broadcasting'] as $prodi)
+                        <option value="{{ $prodi }}" class="text-gray-800">{{ $prodi }}</option>
+                        @endforeach
+                    </select>
+
+                    {{-- Orang Tua --}}
+                    <p class="text-xs text-[#f5c542] font-bold mb-2 mt-3 uppercase tracking-wider">Orang Tua / Wali</p>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <input type="text" name="nama_ayah" placeholder="Nama ayah *" required
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                        <input type="text" name="telepon_ayah" placeholder="HP ayah"
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <input type="text" name="nama_ibu" placeholder="Nama ibu *" required
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                        <input type="text" name="telepon_ibu" placeholder="HP ibu"
+                            class="px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#f5c542]">
+                    </div>
+
+                    {{-- File --}}
+                    <p class="text-xs text-[#f5c542] font-bold mb-2 mt-3 uppercase tracking-wider">File Formulir</p>
+                    <input type="file" name="file_formulir" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required
+                        class="w-full mb-3 text-xs text-gray-300 file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-[#f5c542] file:text-[#1e3a8a] file:font-bold file:cursor-pointer">
+                    <button type="submit" class="w-full bg-[#f5c542] hover:bg-[#eab308] text-[#1e3a8a] font-black py-3 rounded-full shadow-lg transition transform hover:-translate-y-1 text-sm">
+                        Upload Formulir
+                    </button>
+                </form>
 
                 <div class="space-y-4 pt-6 border-t border-white/10 relative z-10">
                     <div class="flex items-center gap-4 text-sm">
                         <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-lg">📞</span>
-                        <span class="font-semibold">0857-7711-9248</span>
+                        <span class="font-semibold">0878-0457-1991</span>
                     </div>
                     <div class="flex items-center gap-4 text-sm">
                         <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-lg">📷</span>
