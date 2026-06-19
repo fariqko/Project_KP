@@ -13,7 +13,7 @@
 <header x-data="{ open: false }" class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white md:bg-white/90 md:backdrop-blur-md shadow-sm">
     <div class="container mx-auto px-4 lg:px-8 flex h-16 md:h-20 items-center justify-between">
         <a href="{{ route('home') }}" class="flex items-center gap-2 md:gap-3 group overflow-hidden">
-            <img src="{{ asset('images/logoSMK.png') }}" alt="Logo SMKS CIM" class="h-9 w-9 md:h-12 md:w-12 object-contain flex-shrink-0 transition group-hover:scale-105">
+            <img src="{{ asset('images/Logo.png') }}" alt="Logo SMKS CIM" class="h-9 w-9 md:h-12 md:w-12 object-contain flex-shrink-0 transition group-hover:scale-105">
             <div class="leading-tight">
                 <p class="text-sm sm:text-base font-bold text-[#1e3a8a]">SMKS CIM</p>
                 <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cipta Insani Mandiri</p>

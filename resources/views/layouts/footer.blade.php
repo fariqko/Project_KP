@@ -4,7 +4,7 @@
         <div class="sm:col-span-2 md:col-span-2">
             <div class="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
                 <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-xl bg-white p-1 md:p-1.5 shadow-sm">
-                    <img src="{{ asset('images/logoSMK.png') }}" alt="Logo SMKS CIM" class="h-full w-full object-contain">
+                    <img src="{{ asset('images/Logo.png') }}" alt="Logo SMKS CIM" class="h-full w-full object-contain">
                 </div>
                 <div>
                     <p class="font-bold text-base md:text-lg tracking-wide">{{ $fc['nama_sekolah'] ?? 'SMKS Cipta Insani Mandiri' }}</p>

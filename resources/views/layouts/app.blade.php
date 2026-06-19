@@ -15,7 +15,7 @@
     <meta property="og:url"         content="{{ url()->current() }}">
     <meta name="twitter:card"       content="summary_large_image">
     
-    <link rel="icon" type="image/png" href="{{ asset('images/logoSMK.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/Logo.png') }}">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
