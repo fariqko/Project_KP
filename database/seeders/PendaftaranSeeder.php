@@ -13,7 +13,7 @@ class PendaftaranSeeder extends Seeder
      *
      * @var int
      */
-    public static int $jumlahPendaftar = 100;
+    public static int $jumlahPendaftar = 0;
 
     /**
      * Run the database seeds.
