@@ -13,7 +13,7 @@
     <aside class="w-64 bg-[#1e3a8a] text-white flex flex-col shrink-0">
         <div class="p-6 border-b border-white/20">
             <p class="font-bold text-lg leading-tight">SMKS CIM</p>
-            <p class="text-xs text-[#f5c542] mt-1">Panel Admin</p>
+            <p class="text-xs text-[#f5c542] mt-1">{{ Auth::guard('admin')->user()->hasRole('admin') ? 'Panel Admin' : 'Panel Kepala Sekolah' }}</p>
         </div>
 
         <nav class="flex-1 p-4 space-y-1 text-sm">
@@ -29,6 +29,7 @@
                 Data Pendaftaran
             </a>
 
+            @can('manage cms')
             <div class="pt-3 pb-1">
                 <p class="px-4 text-[10px] uppercase tracking-widest text-white/40 font-bold">Kelola Konten</p>
             </div>
@@ -47,6 +48,7 @@
                 {{ $label }}
             </a>
             @endforeach
+            @endcan
         </nav>
 
         <div class="p-4 border-t border-white/20">
@@ -64,7 +66,12 @@
     <main class="flex-1 overflow-auto">
         <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between">
             <h1 class="text-lg font-bold text-gray-800">@yield('title', 'Dashboard')</h1>
-            <span class="text-sm text-gray-500">{{ Auth::guard('admin')->user()->username }}</span>
+            <div class="flex items-center gap-3">
+                @hasrole('kepsek')
+                <span class="text-xs bg-amber-100 text-amber-700 font-semibold px-2.5 py-1 rounded-full">Kepala Sekolah</span>
+                @endhasrole
+                <span class="text-sm text-gray-500">{{ Auth::guard('admin')->user()->username }}</span>
+            </div>
         </header>
 
         <div class="p-8">

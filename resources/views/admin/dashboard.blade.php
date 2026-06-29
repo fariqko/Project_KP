@@ -19,6 +19,7 @@
 
 <div class="grid md:grid-cols-2 gap-6">
     {{-- Kelola Konten --}}
+    @can('manage cms')
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         <h2 class="font-bold text-gray-800 mb-4">Kelola Konten Halaman</h2>
         <div class="space-y-2">
@@ -41,6 +42,7 @@
             @endforeach
         </div>
     </div>
+    @endcan
 
     {{-- Shortcut Pendaftaran --}}
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -52,6 +54,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
 
+        @can('manage galeri')
         <div class="mt-6 pt-6 border-t border-gray-100 space-y-2">
             <p class="text-xs text-gray-400 mb-2">Kelola Konten Dinamis</p>
             <a href="{{ route('admin.galeri.index') }}" class="flex items-center justify-between px-4 py-2.5 rounded-xl hover:bg-gray-50 border border-gray-100 transition group">
@@ -62,10 +65,12 @@
                 <span class="text-sm font-semibold text-gray-800">🏆 Event & Prestasi</span>
                 <svg class="w-4 h-4 text-gray-400 group-hover:text-[#1e3a8a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
-            <a href="{{ url('/') }}" target="_blank" class="text-sm text-[#1e3a8a] hover:underline flex items-center gap-1 px-4 pt-2">
-                Buka Website →
-            </a>
         </div>
+        @endcan
+
+        <a href="{{ url('/') }}" target="_blank" class="text-sm text-[#1e3a8a] hover:underline flex items-center gap-1 px-4 pt-4">
+            Buka Website →
+        </a>
     </div>
 </div>
 @endsection

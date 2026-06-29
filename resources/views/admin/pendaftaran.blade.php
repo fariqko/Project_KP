@@ -12,13 +12,18 @@
 
     <div class="flex justify-between items-center mb-6">
         <h2 class="text-lg font-bold text-gray-700">Data Pendaftaran PPDB</h2>
-        <a href="{{ route('admin.pendaftaran.export') }}"
+        @can('export pendaftaran')
+        <a href="{{ route('admin.pendaftaran.export', array_filter(request()->only(['search','program','status']))) }}"
            class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
             </svg>
             Export CSV
+            @if(request()->hasAny(['search','program','status']))
+                <span class="text-xs bg-white/20 px-1.5 py-0.5 rounded">(Filter Aktif)</span>
+            @endif
         </a>
+        @endcan
     </div>
 
     {{-- Filter --}}
@@ -84,7 +89,9 @@
                         <th class="px-4 py-3">Formulir</th>
                         <th class="px-4 py-3">Tgl Daftar</th>
                         <th class="px-4 py-3">Status</th>
+                        @can('manage pendaftaran')
                         <th class="px-4 py-3">Aksi</th>
+                        @endcan
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -121,8 +128,9 @@
                             <span class="px-2 py-1 rounded-full text-xs font-bold {{ $badge }}">{{ ucfirst($p->status) }}</span>
                         </td>
                         <td class="px-4 py-3">
+                            @can('manage pendaftaran')
                             <div class="flex gap-1 flex-wrap">
-                                {{-- Status --}}
+                                {{-- Ubah Status --}}
                                 <form action="{{ route('admin.pendaftaran.status', $p) }}" method="POST" class="flex gap-1">
                                     @csrf @method('PATCH')
                                     <select name="status" class="text-xs border border-gray-200 rounded-lg px-2 py-1 focus:outline-none">
@@ -145,11 +153,12 @@
                                     <button type="submit" class="text-xs bg-red-500 hover:bg-red-600 text-white font-bold px-3 py-1 rounded-lg transition">Hapus</button>
                                 </form>
                             </div>
+                            @endcan
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="px-4 py-10 text-center text-gray-400">Belum ada data pendaftaran.</td>
+                        <td colspan="{{ Auth::guard('admin')->user()->can('manage pendaftaran') ? 8 : 7 }}" class="px-4 py-10 text-center text-gray-400">Belum ada data pendaftaran.</td>
                     </tr>
                     @endforelse
                 </tbody>

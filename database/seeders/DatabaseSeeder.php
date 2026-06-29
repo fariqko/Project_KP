@@ -11,6 +11,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminSeeder::class,
             PageContentSeeder::class,
+            EventSeeder::class,
+            GaleriSeeder::class,
+            PendaftaranSeeder::class,
         ]);
     }
 }

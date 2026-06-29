@@ -66,16 +66,6 @@
                         class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#1e3a8a]">{{ old('alamat', $pendaftaran->alamat) }}</textarea>
                 </div>
                 <div>
-                    <label class="block text-xs text-gray-500 mb-1">RT</label>
-                    <input type="text" name="rt" value="{{ old('rt', $pendaftaran->rt) }}"
-                        class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#1e3a8a]">
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-500 mb-1">RW</label>
-                    <input type="text" name="rw" value="{{ old('rw', $pendaftaran->rw) }}"
-                        class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#1e3a8a]">
-                </div>
-                <div>
                     <label class="block text-xs text-gray-500 mb-1">Kelurahan</label>
                     <input type="text" name="kelurahan" value="{{ old('kelurahan', $pendaftaran->kelurahan) }}"
                         class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#1e3a8a]">

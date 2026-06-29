@@ -62,15 +62,15 @@ resources/
         └── kontak.blade.php
 
 routes/web.php              # Definisi semua route
-tailwind.config.js          # Custom color: primary (purple) & accent (gold)
+tailwind.config.js          # Custom color: primary (blue) & accent (gold)
 ```
 
 ## 🎨 Design Tokens
 
 Pakai class Tailwind ini untuk warna brand:
-- `bg-primary`, `text-primary` — ungu royal `#3b1d6b`
+- `bg-primary`, `text-primary` — biru royal `#1e3270`
 - `bg-accent`, `text-accent` — gold `#f5c542`
-- `bg-gradient-hero` — gradient ungu
+- `bg-gradient-hero` — gradient biru
 - `.btn-primary`, `.btn-accent`, `.btn-outline`, `.card`, `.section`, `.eyebrow` — komponen siap pakai (di `resources/css/app.css`)
 
 ## 🖼️ Mengganti Foto Placeholder

@@ -48,7 +48,6 @@
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
         <h3 class="text-sm font-bold uppercase tracking-wider text-[#1e3a8a] mb-4">Alamat</h3>
         {!! row('Alamat', $pendaftaran->alamat) !!}
-        {!! row('RT / RW', ($pendaftaran->rt && $pendaftaran->rw) ? $pendaftaran->rt.' / '.$pendaftaran->rw : null) !!}
         {!! row('Kelurahan', $pendaftaran->kelurahan) !!}
         {!! row('Kecamatan', $pendaftaran->kecamatan) !!}
         {!! row('Kota', $pendaftaran->kota) !!}
